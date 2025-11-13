@@ -19,17 +19,42 @@ class _MyWidgetState extends State<MyWidget> {
       home: Scaffold(
         body:Center(
           child: Column(
+            
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text("La valeur du compteur est : $compteur"),
-              ElevatedButton(
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+ ElevatedButton(
                 onPressed: () {
                   setState(() {
                     compteur++;
                   });
                 },
-              child: Text("Icrementer"))
+              child: Text("Icrementer"),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    compteur = 0;
+                  });
+                },
+              child: Text("Renitialiser"),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    compteur--;
+                  });
+                },
+              child: Text("decrementer"),
+              ),
+                ],
+              )
+             
             ],
+          
           ),
         ),
       ),
